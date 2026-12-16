@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="padding:20px;max-width:600px;margin:auto">
+<h2 style="color:#ff3e3e">Blood Request + Matching Donors</h2>
+<form method="post" style="background:white;padding:20px;border-radius:15px;margin-top:15px">
+{% csrf_token %}
+<input name="patient_name" placeholder="Patient Name" required style="width:100%;padding:12px;margin:8px 0">
+<select name="blood_group" style="width:100%;padding:12px;margin:8px 0"><option>O+</option><option>A+</option><option>B+</option><option>AB+</option><option>O-</option></select>
+<input name="hospital" placeholder="Hospital" required style="width:100%;padding:12px;margin:8px 0">
+<input name="city" placeholder="City" required style="width:100%;padding:12px;margin:8px 0">
+<input name="units_needed" type="number" placeholder="Units Needed" style="width:100%;padding:12px;margin:8px 0">
+<input name="phone" placeholder="Phone" required style="width:100%;padding:12px;margin:8px 0">
+<button style="background:#ff3e3e;color:white;border:none;padding:12px;width:100%;border-radius:10px;font-weight:bold">Send Blood Request</button>
+</form>
+<h3 style="margin-top:20px">Matched Donors</h3>
+{% for d in matched %}
+<div style="background:white;padding:12px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between"><b>{{ d.name }} - {{ d.blood_group }}</b><span>{{ d.city }} | {{ d.phone }}</span></div>
+{% empty %}<p>No matched donors.</p>{% endfor %}
+</div>
+{% endblock %}

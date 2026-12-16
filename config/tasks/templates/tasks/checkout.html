@@ -1,0 +1,13 @@
+<h1>Checkout ✅</h1>
+<input id="name" placeholder="Your Name" style="display:block;padding:10px;margin:10px;width:300px">
+<input id="phone" placeholder="Phone Number" style="display:block;padding:10px;margin:10px;width:300px">
+<input id="addr" placeholder="Delivery Address" style="display:block;padding:10px;margin:10px;width:300px">
+<button onclick="placeOrder()" style="background:green;color:white;padding:12px;border:none;border-radius:10px">PLACE ORDER</button>
+<script>
+function placeOrder(){
+  let n=document.getElementById('name').value;
+  if(!n){ alert("Enter Name!"); return; }
+  localStorage.removeItem('mycart');
+  window.location.href="/success/";
+}
+</script>

@@ -1,0 +1,55 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taskflow | Your Tasks</title>
+<link rel="stylesheet" href="{% static 'tasks/task_board.css' %}">
+</head>
+<body>
+
+<header class="top">
+  <h1>Taskflow</h1>
+  <p>Your tasks, organized beautifully.</p>
+</header>
+
+<form class="create-form" method="POST" action="{% url 'create_task_web' %}">
+  {% csrf_token %}
+  <input type="text" name="title" placeholder="New task title..." required>
+  <input type="text" name="description" placeholder="Description...">
+  <button class="btn-create" type="submit">+ Add Task</button>
+</form>
+
+<div class="board">
+{% for task in tasks %}
+  <div class="card {% if task.completed %}done{% endif %}">
+    <h3>{{ task.title }}</h3>
+    <p>{{ task.description }}</p>
+    <span class="badge">{% if task.completed %}Done{% else %}Pending{% endif %}</span>
+
+    <form method="POST" action="{% url 'update_task' task.id %}" class="edit-box">
+      {% csrf_token %}
+      <input type="text" name="title" value="{{ task.title }}" required>
+      <input type="text" name="description" value="{{ task.description }}">
+      <button class="btn-save" type="submit">Save</button>
+    </form>
+
+    <div class="actions">
+      <form method="POST" action="{% url 'toggle_task' task.id %}">
+        {% csrf_token %}
+        <button class="btn-toggle" type="submit">{% if task.completed %}Undo{% else %}Complete{% endif %}</button>
+      </form>
+      <form method="POST" action="{% url 'delete_task' task.id %}" onsubmit="return confirm('Delete this task?')">
+        {% csrf_token %}
+        <button class="btn-delete" type="submit">Delete</button>
+      </form>
+    </div>
+  </div>
+{% empty %}
+  <p class="empty">No tasks yet. Add a task above!</p>
+{% endfor %}
+</div>
+
+</body>
+</html>

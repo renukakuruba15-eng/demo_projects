@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 style="color:#ff3e3e">New Blood Request</h1>
+<a href="/">Back to Dashboard</a>
+<hr>
+<form method="post">
+{% csrf_token %}
+<input name="patient_name" placeholder="Patient Name" required style="padding:10px;width:100%;margin:5px"><br>
+<input name="blood_group" placeholder="Blood Group - ex: O+" required style="padding:10px;width:100%;margin:5px"><br>
+<input name="hospital" placeholder="Hospital" required style="padding:10px;width:100%;margin:5px"><br>
+<input name="city" placeholder="City" required style="padding:10px;width:100%;margin:5px"><br>
+<input name="units_needed" type="number" value="1" style="padding:10px;width:100%;margin:5px"><br>
+<input name="phone" placeholder="Phone" required style="padding:10px;width:100%;margin:5px"><br>
+<button style="background:#ff3e3e;color:white;padding:12px 30px;border:none;border-radius:10px;margin:10px;cursor:pointer">Send Request</button>
+</form>
+{% endblock %}

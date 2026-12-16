@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Diary 💜</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#ffe0f0;min-height:100vh}
+header{background:linear-gradient(90deg,#570d57,#ff3e6c);color:white;padding:25px;text-align:center;border-radius:0 0 30px 30px}
+.top-btns{display:flex;gap:10px;padding:15px}
+.top-btns button{flex:1;padding:14px;border:none;border-radius:15px;font-weight:bold;cursor:pointer}
+.btn-add{background:#ff3e6c;color:white}
+.btn-all{background:white;color:#570d57}
+.search{padding:0 15px}
+.search input{width:100%;padding:14px;border-radius:30px;border:none;outline:none}
+.moods{display:flex;justify-content:space-around;padding:15px}
+.moods button{font-size:30px;background:white;border:none;width:60px;height:60px;border-radius:50%;cursor:pointer}
+.moods button.active{background:#ffd6e0;transform:scale(1.2)}
+.form{background:white;margin:15px;padding:20px;border-radius:20px}
+.form input,.form textarea{width:100%;padding:12px;margin:8px 0;border:2px solid #f0e0ff;border-radius:12px;outline:none}
+.form textarea{height:130px}
+.save{background:#570d57;color:white;border:none;padding:14px;width:100%;border-radius:12px;font-weight:bold;font-size:17px;cursor:pointer}
+.list{padding:15px;padding-bottom:100px}
+.card{background:white;padding:18px;border-radius:20px;margin-bottom:15px;border-left:6px solid #ff3e6c}
+.card .date{font-size:12px;color:white;background:#570d57;display:inline-block;padding:4px 10px;border-radius:20px;margin:6px 0}
+.card p{white-space:pre-wrap;line-height:1.6}
+.card .actions{margin-top:10px;display:flex;gap:10px}
+.card .actions button{padding:8px 14px;border:none;border-radius:10px;cursor:pointer;font-weight:bold}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0}
+.bottom a{text-decoration:none;color:#888;text-align:center;font-size:12px}
+.bottom a.active{color:#570d57;font-weight:bold}
+</style>
+</head>
+<body>
+<header><h2>📔 My Diary 💜✨</h2><p>Your Day • Your Feelings • Your Memories</p></header>
+<div class="top-btns">
+<button class="btn-add" onclick="toggleForm()">✍️ Write Today</button>
+<button class="btn-all" onclick="showAll()">📚 All Entries (<span id="count">0</span>)</button>
+</div>
+<div class="search"><input id="searchBox" placeholder="🔍 Search diary..." onkeyup="searchDiary()"></div>
+<div class="moods">
+<button onclick="selectMood('😊','Happy',this)">😊</button>
+<button onclick="selectMood('😢','Sad',this)">😢</button>
+<button onclick="selectMood('😡','Angry',this)">😡</button>
+<button onclick="selectMood('🥰','Love',this)">🥰</button>
+<button onclick="selectMood('😴','Tired',this)">😴</button>
+</div>
+<div class="form" id="writeForm" style="display:none">
+<input id="title" placeholder="Today Title">
+<input id="date" type="date">
+<textarea id="text" placeholder="Write what happened today..."></textarea>
+<p id="moodShow">Mood: 😊 Happy</p>
+<button class="save" onclick="saveEntry()">Save Diary 💜</button>
+</div>
+<div class="list" id="list"></div>
+<div class="bottom">
+<a href="/" class="active"><div>📔</div>My Diary</a>
+<a href="/"><div>✍️</div>Write</a>
+<a href="/"><div>📚</div>All Entries</a>
+<a href="/"><div>⭐</div>Favorites</a>
+</div>
+<script>
+let entries=JSON.parse(localStorage.getItem('myDiary')||'[]');
+let currentMood='😊 Happy';let editIndex=-1;
+function toggleForm(){let f=document.getElementById('writeForm');f.style.display=f.style.display=='none'?'block':'none';document.getElementById('date').valueAsDate=new Date();}
+function selectMood(e,l,b){currentMood=e+' '+l;document.getElementById('moodShow').innerText="Mood: "+currentMood;document.querySelectorAll('.moods button').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
+function saveEntry(){let t=document.getElementById('title').value;let d=document.getElementById('date').value;let x=document.getElementById('text').value;if(!t||!x){alert("Enter Title & Diary");return;}let o={title:t,date:d||new Date().toISOString().split('T')[0],text:x,mood:currentMood,time:new Date().toLocaleString()};if(editIndex>=0){entries[editIndex]=o;editIndex=-1;}else{entries.unshift(o);}localStorage.setItem('myDiary',JSON.stringify(entries));document.getElementById('title').value='';document.getElementById('text').value='';document.getElementById('writeForm').style.display='none';alert("Diary Saved! 💜");showAll();}
+function showAll(){let list=document.getElementById('list');document.getElementById('count').innerText=entries.length;if(entries.length==0){list.innerHTML='<div style="text-align:center;padding:40px"><div style="font-size:60px">📔💜</div><h3>No Diary Yet</h3><p>Click Write Today!</p></div>';return;}list.innerHTML='';entries.forEach((e,i)=>{list.innerHTML+=`<div class="card"><h3>${e.mood} ${e.title}</h3><div class="date">📅 ${e.date} | ${e.time}</div><p>${e.text}</p><div class="actions"><button onclick="editEntry(${i})">✏️ Edit</button><button onclick="deleteEntry(${i})">🗑️ Delete</button></div></div>`;});}
+function deleteEntry(i){if(confirm("Delete?")){entries.splice(i,1);localStorage.setItem('myDiary',JSON.stringify(entries));showAll();}}
+function editEntry(i){let e=entries[i];editIndex=i;document.getElementById('writeForm').style.display='block';document.getElementById('title').value=e.title;document.getElementById('date').value=e.date;document.getElementById('text').value=e.text;}
+function searchDiary(){let q=document.getElementById('searchBox').value.toLowerCase();let f=entries.filter(e=>(e.title+e.text).toLowerCase().includes(q));let list=document.getElementById('list');list.innerHTML='';f.forEach(e=>{list.innerHTML+=`<div class="card"><h3>${e.mood} ${e.title}</h3><div class="date">📅 ${e.date}</div><p>${e.text}</p></div>`;});}
+showAll();
+</script>
+</body>
+</html>

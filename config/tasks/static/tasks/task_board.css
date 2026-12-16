@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial; background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; margin: 0; padding: 20px; color: #1e293b; }
+.top { text-align: center; color: white; animation: fadeDown 0.6s ease; }
+.top h1 { font-size: 42px; margin: 0; }
+.create-form { max-width: 700px; margin: 20px auto; background: white; padding: 12px; border-radius: 16px; display: flex; gap: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); animation: fadeDown 0.7s ease; }
+.create-form input { flex: 1; padding: 12px; border: 2px solid #e2e8f0; border-radius: 10px; outline: none; }
+.create-form input:focus { border-color: #667eea; }
+.board { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 20px; }
+.card { background: white; width: 290px; padding: 18px; border-radius: 18px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); animation: pop 0.4s ease; transition: transform 0.25s, box-shadow 0.25s; }
+.card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 15px 35px rgba(0,0,0,0.25); }
+.card.done { opacity: 0.85; border-left: 6px solid #22c55e; }
+.card.done h3 { text-decoration: line-through; }
+.badge { display: inline-block; background: #f1f5f9; padding: 5px 10px; border-radius: 20px; font-size: 13px; margin: 8px 0; }
+.edit-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.edit-box input { padding: 9px; border: 1.5px solid #e2e8f0; border-radius: 8px; }
+.actions { display: flex; gap: 8px; margin-top: 12px; }
+.actions form { flex: 1; }
+button { width: 100%; padding: 10px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: transform 0.2s, background 0.2s, box-shadow 0.2s; }
+button:hover { transform: scale(1.05); }
+button:active { transform: scale(0.95); }
+.btn-create { background: linear-gradient(90deg, #667eea, #764ba2); color: white; }
+.btn-save { background: #3b82f6; color: white; }
+.btn-toggle { background: #22c55e; color: white; }
+.btn-delete { background: #ef4444; color: white; }
+.empty { color: white; font-size: 18px; }
+@keyframes pop { from { opacity: 0; transform: scale(0.9) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes fadeDown { from { opacity: 0; transform: translateY(-15px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) { .create-form { flex-direction: column; } }

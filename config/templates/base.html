@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Dashboard</h1>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:15px">
+<div class="card"><small>Total Donors</small><h1 style="color:#ff3e3e">{{ total_donors }}</h1><p>Available: {{ available }}</p></div>
+<div class="card"><small>Blood Requests</small><h1 style="color:#ff3e3e">{{ total_requests }}</h1><p>Pending: {{ pending }}</p></div>
+<div class="card"><small>Hospitals</small><h1 style="color:#ff3e3e">{{ total_hospitals }}</h1><p>Registered Hospitals</p></div>
+<div class="card"><small>Save Lives</small><h1>❤️</h1><p>Save Lives Today</p></div>
+</div>
+<br>
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:15px">
+<div class="card"><h3>Recent Donors</h3><br>
+{% for d in recent_donors %}<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee"><div><b>{{ d.name }}</b><br><small>{{ d.city }}</small></div><span style="background:#ff3e3e;color:white;padding:4px 8px;border-radius:6px">{{ d.blood_group }}</span></div>
+{% empty %}<p>No donors yet</p>{% endfor %}
+</div>
+<div class="card"><h3>Track Nearby Donors</h3><br>
+<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=78.4%2C17.3%2C78.6%2C17.5&layer=map&marker=17.38%2C78.48" style="width:100%;height:280px;border:0;border-radius:12px"></iframe><br><br>
+<a href="/blood_requests/new/"><button>Send Request</button></a>
+</div>
+</div>
+<br>
+<div class="card"><h3>Recent Blood Requests</h3><br>
+{% for r in recent_requests %}<div style="padding:10px;border-bottom:1px solid #eee"><b>{{ r.patient_name }}</b> - {{ r.blood_group }} - {{ r.hospital }} - {{ r.status }}</div>
+{% empty %}<p>No requests yet</p>{% endfor %}
+</div>
+{% endblock %}

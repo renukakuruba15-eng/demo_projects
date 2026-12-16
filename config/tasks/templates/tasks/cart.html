@@ -1,0 +1,16 @@
+<h1>Your Cart 🛒</h1>
+<div id="cartItems"></div>
+<h2 id="total"></h2>
+<a href="/checkout/"><button style="background:#ff3e6c;color:white;padding:12px;border:none;border-radius:10px">Go To Checkout</button></a>
+<a href="/shop/"><button>Continue Shopping</button></a>
+<script>
+let cart = JSON.parse(localStorage.getItem('mycart') || '[]');
+let div = document.getElementById('cartItems');
+let total = 0;
+cart.forEach((p,i)=>{
+  total += p.price;
+  div.innerHTML += `<div style="display:flex;gap:10px;margin:10px;border:1px solid #ddd;padding:10px"><img src="${p.img}" width="80"><div><b>${p.name}</b><br>Rs. ${p.price}<br><button onclick="removeItem(${i})">Remove</button></div></div>`;
+});
+document.getElementById('total').innerText = "Total: Rs. " + total;
+function removeItem(i){ cart.splice(i,1); localStorage.setItem('mycart',JSON.stringify(cart)); location.reload(); }
+</script>

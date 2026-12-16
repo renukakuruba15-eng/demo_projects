@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<div style="padding:20px">
+<h2 style="color:#ff3e3e">Donors - Details, Blood Group, Availability</h2>
+<form method="get" style="margin:15px 0">
+<select name="blood"><option value="">All Blood Groups</option><option>O+</option><option>A+</option><option>B+</option><option>AB+</option><option>O-</option></select>
+<input name="city" placeholder="Search City">
+<button>Filter</button>
+</form>
+{% for d in donors %}
+<div style="background:white;padding:15px;border-radius:12px;margin:10px 0;display:flex;justify-content:space-between">
+<div><b>{{ d.name }}</b><br>{{ d.city }} | {{ d.phone }}</div>
+<div><span style="background:#ff3e3e;color:white;padding:5px 10px;border-radius:6px">{{ d.blood_group }}</span> {% if d.is_available %}✅ Available{% else %}❌ Not Available{% endif %}</div>
+</div>
+{% empty %}<p>No donors found.</p>{% endfor %}
+<a href="/dashboard/">Back to Dashboard</a>
+</div>
+{% endblock %}

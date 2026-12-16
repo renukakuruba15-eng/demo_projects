@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Blood Requests</h1>
+<a href="/">Back</a> | <a href="/blood_requests/new/">New Request</a>
+<hr>
+{% for r in requests %}
+<div style="background:white;padding:15px;margin:10px;border-radius:10px"><b>{{ r.patient_name }}</b> - {{ r.blood_group }} - {{ r.hospital }} - {{ r.status }}</div>
+{% empty %}<p>No requests yet</p>{% endfor %}
+{% endblock %}

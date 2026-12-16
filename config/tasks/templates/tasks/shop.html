@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MyShop - Online Shopping</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+header{background:#570d57;color:white;padding:15px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header input{padding:8px;width:35%;border-radius:20px;border:none;outline:none}
+header button{background:#ff3e6c;color:white;border:none;padding:8px 15px;border-radius:20px;cursor:pointer;font-weight:bold}
+.banner{background:linear-gradient(90deg,#ff3e6c,#570d57);color:white;text-align:center;padding:25px;font-size:22px}
+.filters{text-align:center;padding:15px}
+.filters button{padding:8px 15px;margin:5px;border:1px solid #570d57;background:white;border-radius:20px;cursor:pointer}
+.filters button:hover{background:#570d57;color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:15px;padding:15px}
+.card{border:1px solid #ddd;border-radius:12px;overflow:hidden;background:white}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,0.2)}
+.card img{width:100%;height:200px;object-fit:cover}
+.card div{padding:10px}
+.price{color:green;font-weight:bold;margin:5px 0}
+.old{color:gray;text-decoration:line-through;font-size:13px}
+.card button{width:100%;background:#570d57;color:white;border:none;padding:10px;border-radius:8px;cursor:pointer}
+#cartDrawer{position:fixed;right:-400px;top:0;width:350px;max-width:90%;height:100%;background:white;box-shadow:-5px 0 20px rgba(0,0,0,0.3);transition:0.4s;padding:20px;overflow:auto;z-index:20}
+#cartDrawer.open{right:0}
+.cart-item{display:flex;gap:10px;margin:10px 0;border-bottom:1px solid #eee;padding-bottom:10px}
+.cart-item img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+#orderPopup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:white;padding:30px;border-radius:15px;text-align:center;box-shadow:0 0 30px rgba(0,0,0,0.3);transition:0.4s;z-index:30;width:90%;max-width:400px}
+#orderPopup.show{transform:translate(-50%,-50%) scale(1)}
+#orderPopup h1{color:green;font-size:50px}
+.checkout{background:#ff3e6c;color:white;border:none;padding:12px;width:100%;border-radius:10px;margin-top:15px;font-weight:bold;cursor:pointer}
+.input{width:100%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee;z-index:20}
+.bottom a{text-decoration:none;color:#666;text-align:center;font-size:12px}
+.bottom a.active{color:#570d57;font-weight:bold}
+.bottom div{font-size:22px}
+</style>
+</head>
+<body>
+<header>
+  <h2>🛍️ MyShop</h2>
+  <input id="search" placeholder="Search Saree, Shoes, Watch..." onkeyup="filterProducts()">
+  <button onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</button>
+</header>
+<div class="banner">🔥 BIG SALE - 50% OFF ON ALL PRODUCTS 🔥</div>
+<div class="filters">
+  <button onclick="filterCat('all')">All</button>
+  <button onclick="filterCat('women')">Women</button>
+  <button onclick="filterCat('men')">Men</button>
+  <button onclick="filterCat('kids')">Kids</button>
+  <button onclick="filterCat('shoes')">Shoes</button>
+  <button onclick="filterCat('watch')">Watch</button>
+  <button onclick="filterCat('beauty')">Beauty</button>
+  <button onclick="filterCat('electronics')">Electronics</button>
+  <button onclick="filterCat('home')">Home</button>
+</div>
+<div class="grid" id="grid"></div>
+<div id="cartDrawer">
+  <h2>Your Cart <button onclick="toggleCart()" style="float:right">X</button></h2>
+  <div id="cartItems"></div>
+  <h3 id="total">Total: Rs. 0</h3>
+  <input class="input" id="custName" placeholder="Your Name">
+  <input class="input" id="custPhone" placeholder="Phone Number">
+  <input class="input" id="custAddr" placeholder="Delivery Address">
+  <button class="checkout" onclick="placeOrder()">PLACE ORDER ✅</button>
+</div>
+<div id="orderPopup">
+  <h1>✅</h1>
+  <h2>Order Placed!</h2>
+  <p id="orderMsg"></p>
+  <button onclick="closeOrder()" style="padding:10px 20px;background:#570d57;color:white;border:none;border-radius:8px;margin-top:10px">Continue Shopping</button>
+</div>
+<div class="bottom">
+  <a href="/shop/" class="active"><div>🏠</div>Home</a>
+  <a href="/categories/"><div>👗</div>Categories</a>
+  <a href="#"><div>🔥</div>Creator</a>
+  <a href="#"><div>▶️</div>Video Finds</a>
+  <a href="/cart/"><div>📦</div>My Orders</a>
+</div>
+<script>
+let products = [
+ {id:1,name:"Beautiful Cotton Saree",price:499,old:999,cat:"women",img:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400"},
+ {id:2,name:"Men Premium T-Shirt",price:299,old:599,cat:"men",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400"},
+ {id:3,name:"Women Kurti Set",price:699,old:1299,cat:"women",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=400"},
+ {id:4,name:"Kids Cute Dress",price:399,old:799,cat:"kids",img:"https://images.unsplash.com/photo-1471286174890-9c112ffca5b4?w=400"},
+ {id:5,name:"Men Formal Shirt",price:599,old:999,cat:"men",img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400"},
+ {id:6,name:"Women Handbag",price:449,old:899,cat:"women",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400"},
+ {id:7,name:"Kids T-Shirt Pack",price:349,old:699,cat:"kids",img:"https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=400"},
+ {id:8,name:"Men Jeans Pant",price:799,old:1499,cat:"men",img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=400"},
+ {id:9,name:"Women Lehenga",price:1299,old:2599,cat:"women",img:"https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400"},
+ {id:10,name:"Men Hoodie",price:899,old:1799,cat:"men",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400"},
+ {id:11,name:"Kids Jeans",price:499,old:999,cat:"kids",img:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=400"},
+ {id:12,name:"Women Earrings Set",price:199,old:399,cat:"women",img:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=400"},
+ {id:13,name:"Running Shoes",price:999,old:1999,cat:"shoes",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400"},
+ {id:14,name:"Women Sneakers Shoes",price:899,old:1799,cat:"shoes",img:"https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=400"},
+ {id:15,name:"Men Leather Shoes",price:1299,old:2599,cat:"shoes",img:"https://images.unsplash.com/photo-1614253429340-98120bd6d753?w=400"},
+ {id:16,name:"Smart Watch",price:1499,old:2999,cat:"watch",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400"},
+ {id:17,name:"Luxury Watch Men",price:1999,old:3999,cat:"watch",img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400"},
+ {id:18,name:"Women Gold Watch",price:1799,old:3599,cat:"watch",img:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=400"},
+ {id:19,name:"Lipstick Beauty Set",price:299,old:599,cat:"beauty",img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?w=400"},
+ {id:20,name:"Face Cream Beauty",price:399,old:799,cat:"beauty",img:"https://images.unsplash.com/photo-1556228720-195a672e8a03?w=400"},
+ {id:21,name:"Wireless Headphones",price:1199,old:2399,cat:"electronics",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400"},
+ {id:22,name:"Bluetooth Earbuds",price:899,old:1799,cat:"electronics",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400"},
+ {id:23,name:"Smartphone Mobile",price:9999,old:14999,cat:"electronics",img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400"},
+ {id:24,name:"Laptop Bag",price:599,old:1199,cat:"electronics",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400"},
+ {id:25,name:"Bed Sheet Home",price:699,old:1399,cat:"home",img:"https://images.unsplash.com/photo-1522770179533-24471fcdba45?w=400"},
+ {id:26,name:"Home Wall Clock",price:499,old:999,cat:"home",img:"https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?w=400"},
+ {id:27,name:"Sunglasses Stylish",price:399,old:799,cat:"men",img:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400"},
+ {id:28,name:"Women Sunglasses",price:349,old:699,cat:"women",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400"},
+ {id:29,name:"Kids Shoes",price:599,old:1199,cat:"shoes",img:"https://images.unsplash.com/photo-1514989940723-e8e51635b782?w=400"},
+ {id:30,name:"Baby Frock Dress",price:449,old:899,cat:"kids",img:"https://images.unsplash.com/photo-1522771930-78848d9293e8?w=400"},
+];
+let cart = [];
+let currentCat = 'all';
+function show(list){
+  let grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  list.forEach(p=>{
+    grid.innerHTML += `<div class="card"><img src="${p.img}"><div><h3>${p.name}</h3><p class="price">Rs. ${p.price} <span class="old">Rs. ${p.old}</span></p><button onclick="addToCart(${p.id})">Add To Cart 🛒</button></div></div>`;
+  });
+}
+function filterProducts(){
+  let q = document.getElementById('search').value.toLowerCase();
+  let f = products.filter(p=>p.name.toLowerCase().includes(q) && (currentCat=='all' || p.cat==currentCat));
+  show(f);
+}
+function filterCat(c){ currentCat=c; filterProducts(); }
+function addToCart(id){
+  let p = products.find(x=>x.id==id);
+  cart.push(p);
+  document.getElementById('cartCount').innerText = cart.length;
+  alert(p.name + " Added to Cart!");
+  updateCart();
+}
+function toggleCart(){ document.getElementById('cartDrawer').classList.toggle('open'); }
+function updateCart(){
+  let div = document.getElementById('cartItems');
+  let total = 0;
+  div.innerHTML = '';
+  cart.forEach((p,i)=>{
+    total += p.price;
+    div.innerHTML += `<div class="cart-item"><img src="${p.img}"><div><b>${p.name}</b><br>Rs. ${p.price}<br><button onclick="removeItem(${i})">Remove</button></div></div>`;
+  });
+  document.getElementById('total').innerText = "Total: Rs. " + total;
+}
+function removeItem(i){ cart.splice(i,1); document.getElementById('cartCount').innerText = cart.length; updateCart(); }
+function placeOrder(){
+  let name = document.getElementById('custName').value;
+  let phone = document.getElementById('custPhone').value;
+  if(!name || !phone){ alert("Please Enter Name & Phone!"); return; }
+  if(cart.length==0){ alert("Cart is Empty!"); return; }
+  let total = cart.reduce((s,p)=>s+p.price,0);
+  document.getElementById('orderMsg').innerText = "Hi " + name + ", Your Order of Rs. " + total + " is Confirmed! Delivery in 3 Days.";
+  document.getElementById('orderPopup').classList.add('show');
+  toggleCart();
+}
+function closeOrder(){
+  document.getElementById('orderPopup').classList.remove('show');
+  cart = []; document.getElementById('cartCount').innerText = 0; updateCart();
+}
+let urlCat = new URLSearchParams(window.location.search).get('cat');
+if(urlCat){ currentCat = urlCat; }
+show(products.filter(p=> currentCat=='all' || p.cat==currentCat));
+</script>
+</body>
+</html>

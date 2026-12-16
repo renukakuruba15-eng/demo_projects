@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Donors List</h1>
+<p>Total: {{ donors|length }} Donors | <a href="/blood_requests/new/">+ New Request</a></p><br>
+<table>
+<tr><th>Name</th><th>Blood Group</th><th>City</th><th>Phone</th><th>Status</th></tr>
+{% for d in donors %}
+<tr><td><b>{{ d.name }}</b></td><td><span style="background:#ff3e3e;color:white;padding:4px 10px;border-radius:6px">{{ d.blood_group }}</span></td><td>{{ d.city }}</td><td>{{ d.phone }}</td><td>✅ Available</td></tr>
+{% empty %}<tr><td colspan="5">No donors yet</td></tr>{% endfor %}
+</table>
+{% endblock %}
