@@ -1,3 +1,4 @@
 from django.shortcuts import render
 
-# Create your views here.
+def notif_list(request):
+    return render(request, 'notifications/notif_list.html', {'notifications': []})

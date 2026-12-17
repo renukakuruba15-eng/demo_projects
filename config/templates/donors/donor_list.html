@@ -1,11 +1,59 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1>Donors List</h1>
-<p>Total: {{ donors|length }} Donors | <a href="/blood_requests/new/">+ New Request</a></p><br>
-<table>
-<tr><th>Name</th><th>Blood Group</th><th>City</th><th>Phone</th><th>Status</th></tr>
-{% for d in donors %}
-<tr><td><b>{{ d.name }}</b></td><td><span style="background:#ff3e3e;color:white;padding:4px 10px;border-radius:6px">{{ d.blood_group }}</span></td><td>{{ d.city }}</td><td>{{ d.phone }}</td><td>✅ Available</td></tr>
-{% empty %}<tr><td colspan="5">No donors yet</td></tr>{% endfor %}
-</table>
+
+<h1 style="text-align:center">❤️ Our Life Savers</h1>
+<p style="text-align:center;color:#666">Total: 3 Donors | Ready to Save Lives</p>
+<br>
+
+<!-- SEARCH - Company ki nachuthundhi -->
+<div class="card" style="display:flex;gap:10px">
+  <form method="get" style="display:flex;gap:10px;width:100%">
+    <select name="blood_group" style="flex:1">
+      <option value="">🩸 All Blood Groups</option>
+      <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+      <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+    </select>
+    <input name="city" placeholder="📍 Enter City - Ex: Hyderabad" style="flex:1">
+    <button type="submit">🔍 SEARCH</button>
+  </form>
+</div>
+<br>
+
+<!-- BLOOD COMPATIBILITY - Interview lo adugutharu -->
+<div class="card" style="background:#fff0f0">
+  <h3>🩸 Who Can Give To Whom?</h3>
+  <p style="margin-top:8px;line-height:1.8">
+    <b>O+</b> → Can give to All Positive &nbsp; | &nbsp; <b>O-</b> → Universal Donor 🌟<br>
+    <b>AB+</b> → Can take from All &nbsp; | &nbsp; <b>AB-</b> → Rare Group
+  </p>
+</div>
+<br>
+
+<!-- DONOR CARDS - Table kante 100x Better -->
+{% for donor in donors %}
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-left:6px solid #ff3e3e">
+  <div style="display:flex;gap:15px;align-items:center">
+    <div style="width:60px;height:60px;background:#ff3e3e;color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold">
+      {{ donor.blood_group }}
+    </div>
+    <div>
+      <h3 style="font-size:20px">{{ donor.name }} ✅</h3>
+      <p>📍 {{ donor.city }} &nbsp; | &nbsp; 📞 {{ donor.phone }}</p>
+      <p style="color:green;font-weight:bold">● Available Now - Can Donate</p>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <a href="tel:{{ donor.phone }}" style="background:#28a745;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;text-align:center;font-weight:bold">📞 CALL NOW</a>
+    <a href="https://wa.me/91{{ donor.phone }}?text=Hi, I need {{ donor.blood_group }} blood urgently. Please help." target="_blank" style="background:#25D366;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;text-align:center;font-weight:bold">💬 WHATSAPP</a>
+  </div>
+</div>
+{% empty %}
+<p style="text-align:center">No donors found. Be the first donor!</p>
+{% endfor %}
+
+<br>
+<center>
+  <a href="/donors/new/" class="btn-big">➕ Register As Donor</a>
+</center>
+
 {% endblock %}

@@ -1,16 +1,15 @@
 {% extends 'base.html' %}
 {% block content %}
-<h1 style="color:#ff3e3e">New Blood Request</h1>
-<a href="/">Back to Dashboard</a>
-<hr>
-<form method="post">
+<div class="card" style="max-width:500px;margin:auto;text-align:center">
+<div style="font-size:60px">🚨</div>
+<h1>Need Blood Urgently?</h1><p style="color:#666">Fill This Form. Donors Will Contact You.</p>
+<form method="post" style="text-align:left;display:flex;flex-direction:column;gap:12px;margin-top:15px">
 {% csrf_token %}
-<input name="patient_name" placeholder="Patient Name" required style="padding:10px;width:100%;margin:5px"><br>
-<input name="blood_group" placeholder="Blood Group - ex: O+" required style="padding:10px;width:100%;margin:5px"><br>
-<input name="hospital" placeholder="Hospital" required style="padding:10px;width:100%;margin:5px"><br>
-<input name="city" placeholder="City" required style="padding:10px;width:100%;margin:5px"><br>
-<input name="units_needed" type="number" value="1" style="padding:10px;width:100%;margin:5px"><br>
-<input name="phone" placeholder="Phone" required style="padding:10px;width:100%;margin:5px"><br>
-<button style="background:#ff3e3e;color:white;padding:12px 30px;border:none;border-radius:10px;margin:10px;cursor:pointer">Send Request</button>
-</form>
+<label><b>Patient Name</b></label><input name="patient_name" placeholder="Enter Patient Name" required>
+<label><b>Blood Group</b></label>
+<select name="blood_group" required><option value="">Select Blood Group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+<label><b>Hospital Name</b></label><input name="hospital" placeholder="Enter Hospital Name" required>
+<label><b>Phone Number</b></label><input name="phone" placeholder="Enter Phone Number" required>
+<button type="submit" style="width:100%;padding:15px;font-size:18px">🚨 SEND REQUEST</button>
+</form></div>
 {% endblock %}

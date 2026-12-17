@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width:500px;margin:auto;text-align:center">
+<div style="font-size:60px">🩸</div>
+<h1>Become A Blood Donor</h1><p style="color:#666">Your Blood Can Save Someone's Life</p>
+<form method="post" style="text-align:left;display:flex;flex-direction:column;gap:12px;margin-top:15px">
+{% csrf_token %}
+<label><b>Full Name</b></label><input name="name" placeholder="Enter Your Name" required>
+<label><b>Blood Group</b></label>
+<select name="blood_group" required><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+<label><b>City</b></label><input name="city" placeholder="Enter City" required>
+<label><b>Phone Number</b></label><input name="phone" placeholder="Enter Phone" required>
+<button type="submit" style="width:100%;padding:15px;font-size:18px">❤️ REGISTER AS DONOR</button>
+</form></div>
+{% endblock %}

@@ -1,26 +1,92 @@
-{% extends 'base.html' %}
-{% block content %}
-<h1>Dashboard</h1>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:15px">
-<div class="card"><small>Total Donors</small><h1 style="color:#ff3e3e">{{ total_donors }}</h1><p>Available: {{ available }}</p></div>
-<div class="card"><small>Blood Requests</small><h1 style="color:#ff3e3e">{{ total_requests }}</h1><p>Pending: {{ pending }}</p></div>
-<div class="card"><small>Hospitals</small><h1 style="color:#ff3e3e">{{ total_hospitals }}</h1><p>Registered Hospitals</p></div>
-<div class="card"><small>Save Lives</small><h1>❤️</h1><p>Save Lives Today</p></div>
+<!DOCTYPE html>
+<html>
+<head>
+<title>🩸 Blood Donation - Save Life</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+body { background:#fff5f5; }
+
+/* TOP BAR */
+nav {
+  background: linear-gradient(90deg,#ff3e3e,#ff6b6b);
+  color:white; padding:15px 20px;
+  display:flex; justify-content:space-between; align-items:center;
+  position:sticky; top:0; z-index:100;
+  box-shadow:0 4px 15px rgba(0,0,0,0.2);
+  animation: slideDown 0.6s ease;
+}
+@keyframes slideDown { from{transform:translateY(-100%)} to{transform:translateY(0)} }
+.logo { font-size:24px; font-weight:bold; }
+.logo span { font-size:14px; display:block; font-weight:normal; opacity:0.9; }
+nav a { color:white; text-decoration:none; font-weight:bold; font-size:16px; background:rgba(255,255,255,0.2); padding:8px 14px; border-radius:20px; }
+nav a:hover { background:white; color:#ff3e3e; }
+
+/* EMERGENCY BAR */
+.emergency {
+  background:#ffecec; border:2px solid #ff3e3e; margin:15px;
+  padding:15px; border-radius:15px; text-align:center;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(255,62,62,0.4)} 70%{box-shadow:0 0 0 12px rgba(255,62,62,0)} 100%{box-shadow:0 0 0 0 rgba(255,62,62,0)} }
+.emergency h2 { color:#ff3e3e; font-size:22px; }
+.emergency p { color:#555; margin:5px 0 12px; }
+.btn-big {
+  display:inline-block; background:#ff3e3e; color:white; text-decoration:none;
+  padding:14px 25px; border-radius:30px; font-size:18px; font-weight:bold;
+  box-shadow:0 5px 15px rgba(255,62,62,0.4); transition:0.3s;
+}
+.btn-big:hover { transform:scale(1.05); background:#d32f2f; }
+.btn-green { background:#28a745; box-shadow:0 5px 15px rgba(40,167,69,0.4); }
+.btn-green:hover { background:#1e7e34; }
+
+.container { padding:15px; max-width:1100px; margin:auto; animation: fadeUp 0.7s ease; }
+@keyframes fadeUp { from{opacity:0; transform:translateY(20px)} to{opacity:1; transform:translateY(0)} }
+
+.card { background:white; padding:20px; border-radius:15px; box-shadow:0 3px 12px rgba(0,0,0,0.08); transition:0.3s; }
+.card:hover { transform:translateY(-5px); box-shadow:0 8px 20px rgba(0,0,0,0.15); }
+button { background:#ff3e3e; color:white; border:0; padding:12px 20px; border-radius:10px; font-size:16px; cursor:pointer; }
+input, select { padding:12px; border:2px solid #ddd; border-radius:10px; font-size:16px; width:100%; }
+
+/* BOTTOM MENU FOR EASY USE */
+.bottom-menu {
+  position:fixed; bottom:0; left:0; right:0; background:white;
+  display:flex; justify-content:space-around; padding:12px;
+  box-shadow:0 -3px 15px rgba(0,0,0,0.1); z-index:100;
+}
+.bottom-menu a { text-decoration:none; text-align:center; color:#333; font-size:13px; font-weight:bold; }
+.bottom-menu a span { font-size:26px; display:block; }
+.bottom-menu a.active { color:#ff3e3e; }
+body { padding-bottom:80px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🩸 BLOOD DONATION <span>Save Life - Donate Blood</span></div>
+  <a href="/blood_requests/new/">🚨 Need Blood</a>
+</nav>
+
+<!-- Emergency Banner - Everyone Understands -->
+<div class="emergency">
+  <h2>🚨 Need Blood Urgently?</h2>
+  <p>Don't Worry. Click Below. We Will Help You.</p>
+  <a href="/blood_requests/new/" class="btn-big">🚨 I NEED BLOOD</a>
+  &nbsp;
+  <a href="/donors/" class="btn-big btn-green">❤️ I WANT TO DONATE</a>
 </div>
-<br>
-<div style="display:grid;grid-template-columns:1fr 2fr;gap:15px">
-<div class="card"><h3>Recent Donors</h3><br>
-{% for d in recent_donors %}<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee"><div><b>{{ d.name }}</b><br><small>{{ d.city }}</small></div><span style="background:#ff3e3e;color:white;padding:4px 8px;border-radius:6px">{{ d.blood_group }}</span></div>
-{% empty %}<p>No donors yet</p>{% endfor %}
+
+<div class="container">
+{% block content %}{% endblock %}
 </div>
-<div class="card"><h3>Track Nearby Donors</h3><br>
-<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=78.4%2C17.3%2C78.6%2C17.5&layer=map&marker=17.38%2C78.48" style="width:100%;height:280px;border:0;border-radius:12px"></iframe><br><br>
-<a href="/blood_requests/new/"><button>Send Request</button></a>
+
+<!-- Bottom Menu - Easy for All People -->
+<div class="bottom-menu">
+  <a href="/" class="active"><span>🏠</span>Home</a>
+  <a href="/donors/"><span>❤️</span>Donors</a>
+  <a href="/blood_requests/new/"><span>🚨</span>Need Blood</a>
+  <a href="/hospitals/"><span>🏥</span>Hospitals</a>
 </div>
-</div>
-<br>
-<div class="card"><h3>Recent Blood Requests</h3><br>
-{% for r in recent_requests %}<div style="padding:10px;border-bottom:1px solid #eee"><b>{{ r.patient_name }}</b> - {{ r.blood_group }} - {{ r.hospital }} - {{ r.status }}</div>
-{% empty %}<p>No requests yet</p>{% endfor %}
-</div>
-{% endblock %}
+
+</body>
+</html>

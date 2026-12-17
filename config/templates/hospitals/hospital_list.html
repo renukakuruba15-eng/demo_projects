@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 style="text-align:center">🏥 Hospitals</h1>
+<p style="text-align:center;color:#666">Trusted Hospitals Near You</p><br>
+<div class="card"><form method="get" style="display:flex;gap:10px"><input name="search" placeholder="🔍 Search Hospital By Name Or City" style="flex:1"><button type="submit">🔍 SEARCH</button></form></div><br>
+{% for h in hospitals %}
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;border-left:6px solid #2196F3">
+<div style="display:flex;gap:15px;align-items:center"><div style="width:60px;height:60px;background:#2196F3;color:white;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:30px">🏥</div>
+<div><h3>{{ h.name }}</h3><p>📍 {{ h.city }} | 📞 {{ h.phone }}</p><p style="color:green;font-weight:bold">● Blood Available - 24/7 Emergency</p></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><a href="tel:{{ h.phone }}" style="background:#28a745;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;text-align:center;font-weight:bold">📞 CALL</a><a href="/blood_requests/new/" style="background:#ff3e3e;color:white;padding:10px 18px;border-radius:20px;text-decoration:none;text-align:center;font-weight:bold">🚨 REQUEST BLOOD</a></div>
+</div>
+{% empty %}
+<div class="card" style="text-align:center"><div style="font-size:50px">🏥</div><h3>No Hospitals Registered Yet</h3><p>Add From Admin Panel</p><a href="/admin/" class="btn-big">➕ Add Hospital From Admin</a></div>
+{% endfor %}
+{% endblock %}

@@ -1,6 +1,6 @@
 from django.urls import path
-from .views import donor_list
-
+from . import views
 urlpatterns = [
-    path('', donor_list, name='donor_list'),
+    path('', views.donor_list, name='donor_list'),
+    path('new/', views.donor_create, name='donor_create'),
 ]
